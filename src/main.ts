@@ -155,10 +155,19 @@ function renderSettings() {
   const s = app.settings;
   settingsList.replaceChildren();
 
+  const cams = app.camera.cameras;
+  if (cams.length > 1) {
+    row('Камера', ...options(cams.map(c => [c.id, c.label] as [string, string]), app.camera.deviceId, id => {
+      app.set('cameraId', id);
+      app.set('zoom', 1);
+      void startCamera();
+    }));
+  }
+
   const zc = app.camera.zoomCaps;
-  if (zc && zc.max > 1) {
+  if (zc) {
     const z = row(`Зум ${s.zoom.toFixed(1)}×`);
-    z.row.querySelector('.ctl')!.append(slider(zc.min, zc.max, 0.1, Math.min(zc.max, Math.max(zc.min, s.zoom)), v => {
+    z.row.querySelector('.ctl')!.append(slider(zc.min, zc.max, zc.step, Math.min(zc.max, Math.max(zc.min, s.zoom)), v => {
       z.label.textContent = `Зум ${v.toFixed(1)}×`;
       app.set('zoom', v);
     }));
@@ -271,9 +280,10 @@ async function startCamera() {
   const denied = $('denied');
   try {
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('Нужен HTTPS (защищённое соединение).');
-    await app.camera.start();
+    await app.camera.start(app.settings.cameraId);
     denied.hidden = true;
-    if (app.camera.zoomCaps && app.settings.zoom !== 1) await app.camera.setZoom(app.settings.zoom);
+    // Сохранённый зум (по умолчанию 1×) — и сброс зума, с которым камера могла стартовать.
+    if (app.camera.zoomCaps) await app.camera.setZoom(app.settings.zoom);
     if (settingsOpen) renderSettings();
     loopFrames();
   } catch (e) {

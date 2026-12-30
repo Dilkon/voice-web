@@ -115,6 +115,7 @@ export class App {
       case 'ocrLang': this.reset(); this.loadLexicon(); break;
       case 'azureKey': case 'azureRegion': this.azureMessage = ''; this.applyVoiceSettings(); break;
       case 'zoom': void this.camera.setZoom(v as number); break;
+      case 'cameraId': this.resetRequested = true; break;
       case 'debug': this.debug = null; this.debugBands.clear(); break;
       default: this.applyVoiceSettings();
     }

@@ -8,6 +8,7 @@ export interface Settings {
   ocrLang: OcrLang;
   voiceLang: VoiceLang;
   zoom: number;
+  cameraId: string;
   ttsVoice: string;
   useAzure: boolean;
   azureKey: string;
@@ -31,6 +32,7 @@ export function loadSettings(): Settings {
     ocrLang: (['rus', 'ukr', 'eng'].includes(ocr) ? ocr : 'rus') as OcrLang,
     voiceLang: (voice === 'uk' ? 'uk' : 'ru'),
     zoom: num('zoom', 1),
+    cameraId: str('camera_id', ''),
     ttsVoice: str('tts_voice', ''),
     useAzure: localStorage.getItem('use_azure') != null ? localStorage.getItem('use_azure') === 'true' : azureKey !== '',
     azureKey,
@@ -43,7 +45,7 @@ export function loadSettings(): Settings {
 
 const KEYS: Record<keyof Settings, string> = {
   zoneTop: 'zone_top', zoneBottom: 'zone_bottom', speechRate: 'speech_rate', ocrLang: 'ocr_lang',
-  voiceLang: 'voice_lang', zoom: 'zoom', ttsVoice: 'tts_voice', useAzure: 'use_azure', azureKey: 'azure_key',
+  voiceLang: 'voice_lang', zoom: 'zoom', cameraId: 'camera_id', ttsVoice: 'tts_voice', useAzure: 'use_azure', azureKey: 'azure_key',
   azureRegion: 'azure_region', azureVoiceRu: 'azure_voice_ru', azureVoiceUk: 'azure_voice_uk', debug: 'debug',
 };
 

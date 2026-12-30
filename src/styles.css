@@ -45,7 +45,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
 #debug-text { margin: 4px 0 0; font-size: 12px; white-space: pre-wrap; color: #9f9; max-height: 30vh; overflow: hidden; }
 
 /* ---------- нижняя панель ---------- */
-#panel { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.902);
+#panel { flex: none; background: #000; border-top: 1px solid #1E1E1E;
   padding: 12px calc(16px + var(--sar)) calc(12px + var(--sab)) calc(16px + var(--sal)); display: flex; flex-direction: column; gap: 12px; }
 #transcript { height: 110px; overflow-y: auto; font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--text); }
 #transcript .live { color: var(--text2); opacity: 0.6; }
@@ -62,20 +62,20 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
 #settings { display: none; background: var(--surface); flex-direction: column; max-height: 360px;
   padding: 12px calc(12px + var(--sar)) calc(12px + var(--sab)) calc(12px + var(--sal)); }
 .settings-open #settings { display: flex; }
-#settings-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px;
+#settings-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px;
   color: var(--text); white-space: pre-line; padding-bottom: 8px; }
 #close-settings { width: 44px; height: 44px; flex: none; border: 0; border-radius: 10px; background: var(--zone);
   color: #000; font-size: 24px; font-weight: 700; }
 #settings-list { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 4px; }
-.row { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.row { display: flex; align-items: center; gap: 8px; min-height: 40px; flex: none; }
 .row > label { width: 116px; flex: none; color: var(--text2); font-size: 15px; }
 .row .ctl { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.opt { border: 1.5px solid var(--zone); background: transparent; color: var(--zone); border-radius: 10px;
+.opt { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1.5px solid var(--zone); background: transparent; color: var(--zone); border-radius: 10px;
   padding: 8px 12px; font-size: 15px; }
 .opt.on { background: var(--zone); color: #000; font-weight: 600; }
 .row input[type=text], .row input[type=password] { flex: 1; min-width: 0; background: var(--surface2); color: var(--text);
   border: 1px solid #333; border-radius: 8px; padding: 9px 10px; font-size: 16px; }
-.hint { color: var(--text2); font-size: 13px; }
+.hint { color: var(--text2); font-size: 13px; flex: none; }
 input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; }
 input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
   background: linear-gradient(to right, var(--zone) var(--p, 50%), rgba(255,255,255,0.3) var(--p, 50%)); }
@@ -88,7 +88,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 /* ---------- альбомная ориентация ---------- */
 @media (orientation: landscape) {
   #root { flex-direction: row; }
-  #panel { position: static; width: calc(260px + var(--sar)); flex: none; padding-top: calc(40px + var(--sat)); }
+  #panel { border-top: 0; border-left: 1px solid #1E1E1E; width: calc(260px + var(--sar)); flex: none; padding-top: calc(40px + var(--sat)); }
   #transcript { flex: 1; height: auto; }
   #buttons { flex-direction: column; height: auto; gap: 10px; }
   #start { flex: none; height: 80px; }

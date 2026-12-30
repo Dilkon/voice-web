@@ -47,7 +47,15 @@ await page.addInitScript(() => {
   }
   draw();
   const stream = c.captureStream(30);
+  const track = stream.getVideoTracks()[0];
+  track.getCapabilities = () => ({ zoom: { min: 0.5, max: 8, step: 0.1 } });
+  track.getSettings = () => ({ deviceId: 'cam0', width: 1920, height: 1080 });
   navigator.mediaDevices.getUserMedia = async () => stream;
+  navigator.mediaDevices.enumerateDevices = async () => [
+    { kind: 'videoinput', deviceId: 'cam0', label: 'camera2 0, facing back' },
+    { kind: 'videoinput', deviceId: 'cam1', label: 'camera2 1, facing front' },
+    { kind: 'videoinput', deviceId: 'cam2', label: 'camera2 2, facing back' },
+  ];
 
   window.__spoken = [];
   if (localStorage.getItem('debug') == null) localStorage.setItem('debug', 'true');
