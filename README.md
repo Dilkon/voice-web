@@ -1,6 +1,8 @@
 # Voice (веб-версия)
 
 Озвучка субтитров с экрана телевизора: камера iPhone → OCR (PaddleOCR в браузере) → голос.
+**Открыть: https://dilkon.github.io/voice-web/** (обновляется автоматически при каждом push в main).
+
 Веб-порт Android-приложения из `../AndroidStuio/Voice` по спецификации `HANDOFF.md`.
 
 ## Запуск для разработки (iPhone в той же Wi-Fi сети)
