@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Voice" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <title>Voice</title>
+</head>
+<body>
+  <div id="root">
+    <div id="stage">
+      <div id="frame">
+        <video id="video" playsinline muted autoplay></video>
+        <div id="shade-top" class="shade"></div>
+        <div id="shade-bottom" class="shade"></div>
+        <div id="zone"><div class="handle top"></div><div class="handle bottom"></div></div>
+      </div>
+      <div id="debug" hidden><canvas id="debug-canvas"></canvas><pre id="debug-text"></pre></div>
+      <div id="topbar"><span id="status" class="overlay-text">Загрузка OCR…</span><button id="gear" aria-label="Настройки">⚙</button></div>
+      <div id="denied" hidden>
+        <p>Нужен доступ к камере: приложение читает субтитры с экрана телевизора.</p>
+        <p id="denied-reason"></p>
+        <button id="retry">Разрешить камеру</button>
+      </div>
+    </div>
+    <div id="panel">
+      <div id="transcript"></div>
+      <div id="buttons">
+        <button id="start" disabled>▶ СТАРТ</button>
+        <button id="reset">↺ СБРОС</button>
+      </div>
+    </div>
+    <div id="settings">
+      <div id="settings-head">
+        <div>Тяните жёлтую рамку на субтитры.</div>
+        <button id="close-settings" aria-label="Готово">✓</button>
+      </div>
+      <div id="settings-list"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
