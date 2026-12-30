@@ -13,7 +13,7 @@ export interface OcrResult {
 }
 
 export type ToWorker =
-  | { type: 'init'; base: string; wasm: string }
+  | { type: 'init'; wasm: string; dict: string; rec: ArrayBuffer; det: ArrayBuffer }
   | { type: 'ocr'; id: number; frameMs: number; band: ImageBitmap };
 
 export type FromWorker =

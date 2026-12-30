@@ -35,8 +35,12 @@ export class OcrPool {
         }
       };
       w.onerror = e => { failed = true; this.error = e.message; this.setState('ERROR'); };
-      w.postMessage({ type: 'init', base, wasm });
     }
+    // Модели скачиваются один раз и раздаются воркерам (копией).
+    const get = (f: string) => fetch(base + 'models/' + f).then(r => { if (!r.ok) throw new Error(f + ': HTTP ' + r.status); return r; });
+    Promise.all([get('eslav_dict.txt').then(r => r.text()), get('eslav_rec.onnx').then(r => r.arrayBuffer()), get('det.onnx').then(r => r.arrayBuffer())])
+      .then(([dict, rec, det]) => { for (const w of this.workers) w.postMessage({ type: 'init', wasm, dict, rec, det }); })
+      .catch(e => { failed = true; this.error = String(e?.message ?? e); console.error('OCR models', e); this.setState('ERROR'); });
   }
 
   private setState(s: OcrState) { this.state = s; this.onState(s); }

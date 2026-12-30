@@ -21,24 +21,16 @@ function canvas2d(w: number, h: number): OffscreenCanvasRenderingContext2D {
   return ctx;
 }
 
-async function fetchBytes(url: string): Promise<Uint8Array> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-  return new Uint8Array(await r.arrayBuffer());
-}
-
-async function init(base: string, wasm: string) {
+async function init(wasm: string, dictText: string, recBytes: ArrayBuffer, detBytes: ArrayBuffer) {
   ort.env.wasm.wasmPaths = { wasm };
   ort.env.wasm.numThreads = 1; // параллельность — за счёт нескольких воркеров
   ort.env.logLevel = 'error';
-  const dictText = await (await fetch(base + 'models/eslav_dict.txt')).text();
   // Обрезаем только \r в конце строки: пробел — тоже символ словаря.
   dict = dictText.split('\n').map(s => s.replace(/\r$/, ''));
   if (dict.length && dict[dict.length - 1] === '') dict.pop();
   const opts: ort.InferenceSession.SessionOptions = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
-  const [recBytes, detBytes] = await Promise.all([fetchBytes(base + 'models/eslav_rec.onnx'), fetchBytes(base + 'models/det.onnx')]);
-  rec = await ort.InferenceSession.create(recBytes, opts);
-  det = await ort.InferenceSession.create(detBytes, opts);
+  rec = await ort.InferenceSession.create(new Uint8Array(recBytes), opts);
+  det = await ort.InferenceSession.create(new Uint8Array(detBytes), opts);
   try {
     const meta = (rec as unknown as { inputMetadata?: { shape?: (number | string)[] }[] }).inputMetadata?.[0];
     const hdim = meta?.shape?.[2];
@@ -104,7 +96,7 @@ async function recognize(id: number, frameMs: number, band: ImageBitmap): Promis
 self.onmessage = async (e: MessageEvent<ToWorker>) => {
   const m = e.data;
   if (m.type === 'init') {
-    try { post({ type: 'ready', info: await init(m.base, m.wasm) }); }
+    try { post({ type: 'ready', info: await init(m.wasm, m.dict, m.rec, m.det) }); }
     catch (err) { post({ type: 'error', message: String((err as Error)?.message ?? err) }); }
   } else if (m.type === 'ocr') {
     try { post({ type: 'result', result: await recognize(m.id, m.frameMs, m.band) }); }
